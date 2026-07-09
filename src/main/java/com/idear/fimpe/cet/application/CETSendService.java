@@ -184,7 +184,7 @@ public class CETSendService {
 
                     if (!cetTransactionsNewsOrWithError.isEmpty()) {
                         logger.info("Se encontraron {} transacciones nuevas o con error", cetTransactionsNewsOrWithError.size());
-                        makeSent(cetNumberControl, cetTransactionsNewsOrWithError, dateStartLimitToSearch, dateFinalLimitToSearch, PrefixFile.DEBIT);
+                        makeSent(cetNumberControl, cetTransactionsNewsOrWithError, dateStartLimitToSearch, dateFinalLimitToSearch, PrefixFile.RECHARGE);
                     }
 
                     List<CETTransaction> cetTransactionsWithCardOutOfCatalog = cetTransactions.stream()
@@ -193,7 +193,7 @@ public class CETSendService {
 
                     if (!cetTransactionsWithCardOutOfCatalog.isEmpty()) {
                         logger.info("Se encontraron {} transacciones con tarjeta fuera de catalogo", cetTransactionsWithCardOutOfCatalog.size());
-                        makeSent(cetNumberControl, cetTransactionsWithCardOutOfCatalog, dateStartLimitToSearch, dateFinalLimitToSearch, PrefixFile.DEBIT);
+                        makeSent(cetNumberControl, cetTransactionsWithCardOutOfCatalog, dateStartLimitToSearch, dateFinalLimitToSearch, PrefixFile.RECHARGE);
                     }
                 }
             }
