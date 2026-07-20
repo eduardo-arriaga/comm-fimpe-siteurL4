@@ -13,8 +13,8 @@ public class DateHelper {
      * Retorna el dia anterior con la la hora en 23:59:59
      * @return Una fecha establecida en el dia anterior a media noche
      */
-    public static LocalDateTime getYesterdayMidnight(){
-        LocalTime midnight = LocalTime.of(23, 59, 59);
+    public static LocalDateTime getYesterdayNoon(){
+        LocalTime midnight = LocalTime.of(12, 0, 0);
         LocalDate today = LocalDate.now(ZoneId.systemDefault());
         return LocalDateTime.of(today, midnight).minusDays(1);
     }

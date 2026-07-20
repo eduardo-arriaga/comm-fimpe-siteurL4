@@ -59,7 +59,7 @@ public class CETSendService {
                 dateStartLimitToSearch = PropertiesHelper.START_SEND_DATE;
                 dateFinalLimitToSearch = PropertiesHelper.END_SEND_DATE;
             } else {
-                dateFinalLimitToSearch = DateHelper.getYesterdayMidnight();
+                dateFinalLimitToSearch = DateHelper.getYesterdayNoon();
                 dateStartLimitToSearch = DateHelper.convertDateToZeroTime(
                         cetRepository.getOldestTransactionDateNonExported(
                                 OperationType.DEBIT_OK_BPD_CET,
@@ -161,7 +161,7 @@ public class CETSendService {
                 dateStartLimitToSearch = PropertiesHelper.START_SEND_DATE;
                 dateFinalLimitToSearch = PropertiesHelper.END_SEND_DATE;
             } else {
-                dateFinalLimitToSearch = DateHelper.getYesterdayMidnight();
+                dateFinalLimitToSearch = DateHelper.getYesterdayNoon();
                 dateStartLimitToSearch =
                         DateHelper.convertDateToZeroTime(cetRepository.getOldestTransactionDateNonExported(
                                 OperationType.RECHARGE_OK_CET));

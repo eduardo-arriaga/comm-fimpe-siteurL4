@@ -19,8 +19,8 @@ public class FimpeCommand {
     private final String TOOL_PATH = "transporte.jar";
     private final String KEY_PUBLIC_FILE = KEYPAIR.getPath() + PropertiesHelper.KEY_PUBLIC_FILE_NAME;
     private final String KEY_PRIVATE_FILE = KEYPAIR.getPath() + "key.private";
-    private final String URL_FIMPE_UPLOAD = "https://cam.fimpe.org/transporte/upload";
-    private final String URL_FIMPE_DOWNLOAD = "https://cam.fimpe.org/transporte/download";
+    private final String URL_FIMPE_UPLOAD = "https://" + PropertiesHelper.FIMPE_DOMAIN +"/transporte/upload";
+    private final String URL_FIMPE_DOWNLOAD = "https://" + PropertiesHelper.FIMPE_DOMAIN +"/transporte/download";
 
     /**
      * Establece el nombre del archivo .CC
