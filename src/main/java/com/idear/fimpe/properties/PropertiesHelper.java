@@ -28,6 +28,7 @@ public class PropertiesHelper {
     public static boolean MAKE_SEND_BASED_ON_PERIOD_OF_DATES;
     public static LocalDateTime START_SEND_DATE;
     public static LocalDateTime END_SEND_DATE;
+    public static String FIMPE_DOMAIN;
 
     public static void loadProperties(String configPathFile) throws IOException {
         Properties properties = new Properties();
@@ -65,6 +66,7 @@ public class PropertiesHelper {
                 END_SEND_DATE = LocalDateTime.of(now.getYear(), now.getMonthValue(), now.getMonth().maxLength(), 23, 59, 59);
             }
         }
+        FIMPE_DOMAIN = properties.getProperty(PropertiesApp.FIMPE_DOMAIN.name(), "camprod.fimpe.org").trim();
     }
 
     //Nombre de las propiedades en el archivo
@@ -84,5 +86,6 @@ public class PropertiesHelper {
         MAKE_SEND_BASED_ON_PERIOD_OF_DATES,
         START_SEND_DATE,
         END_SEND_DATE,
+        FIMPE_DOMAIN
     }
 }
