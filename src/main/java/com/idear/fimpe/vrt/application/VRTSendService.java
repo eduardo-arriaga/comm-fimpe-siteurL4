@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static com.idear.fimpe.enums.Device.VRT;
-import static com.idear.fimpe.properties.PropertiesHelper.MAX_TRANSACTIONS_PER_FILE;
 
 public class VRTSendService {
 
@@ -58,7 +57,7 @@ public class VRTSendService {
                     dateStartLimitToSearch = PropertiesHelper.START_SEND_DATE;
                     dateFinalLimitToSearch = PropertiesHelper.END_SEND_DATE;
                 } else {
-                    dateFinalLimitToSearch = DateHelper.getYesterdayMidnight();
+                    dateFinalLimitToSearch = DateHelper.getYesterdayNoon();
                     dateStartLimitToSearch = DateHelper.convertDateToZeroTime(
                             vrtRepository.getOldestTransactionDateNonExported(vrtNumberControl.getDeviceId()));
                 }

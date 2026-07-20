@@ -2,7 +2,6 @@ package com.idear.fimpe.torniquete.application;
 
 import com.idear.fimpe.enums.FimpeStatus;
 import com.idear.fimpe.enums.OperationType;
-import com.idear.fimpe.enums.PrefixFile;
 import com.idear.fimpe.helpers.dates.DateHelper;
 import com.idear.fimpe.helpers.files.FileManagerException;
 import com.idear.fimpe.database.CommonRepository;
@@ -21,7 +20,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static com.idear.fimpe.enums.Device.TORNIQUETE;
-import static com.idear.fimpe.properties.PropertiesHelper.MAX_TRANSACTIONS_PER_FILE;
 
 public class TorniqueteSendService {
 
@@ -79,7 +77,7 @@ public class TorniqueteSendService {
                 dateStartLimitToSearch = PropertiesHelper.START_SEND_DATE;
                 dateFinalLimitToSearch = PropertiesHelper.END_SEND_DATE;
             } else {
-                dateFinalLimitToSearch = DateHelper.getYesterdayMidnight();
+                dateFinalLimitToSearch = DateHelper.getYesterdayNoon();
                 dateStartLimitToSearch = DateHelper.convertDateToZeroTime(
                         torniqueteRepository.getOldestTransactionDateNonExported(
                                 OperationType.DEBIT_OK_TORNIQUETE,

@@ -1,6 +1,7 @@
 package com.idear.fimpe.counters.application;
 
 import com.idear.fimpe.enums.PrefixFile;
+import com.idear.fimpe.helpers.dates.DateHelper;
 import com.idear.fimpe.helpers.files.FileManagerException;
 import com.idear.fimpe.counters.domain.CountersFilesGenerator;
 import com.idear.fimpe.counters.domain.CountersNumberControl;
@@ -52,7 +53,7 @@ public class CountersSendService {
             } else {
                 LocalDateTime now = LocalDateTime.now();
                 dateStartLimitToSearch = LocalDateTime.of(now.getYear(), Month.JANUARY, 1, 0, 0, 0);
-                dateFinalLimitToSearch = now.minusDays(1).withHour(23).withMinute(59).withSecond(59);
+                dateFinalLimitToSearch = DateHelper.getYesterdayNoon();
             }
 
             List<CountersNumberControl> countersNumberControlList =
