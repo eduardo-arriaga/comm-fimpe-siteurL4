@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Optional;
 
 import static com.idear.fimpe.enums.Folder.*;
 
@@ -50,10 +51,9 @@ public class FimpeCommand {
      * @throws FimpeException Si no genera la llave tira una excepcion
      */
     private String encryptFile() throws FimpeException {
-        ArrayList<String> response;
-        response = CommandLine.execCommand("java -jar " + TOOL_PATH + " encrypt " + KEY_PUBLIC_FILE);
-        if (response.size() > 0 && existsMessageOnResponse(response, "Llave de sesion para", 1)) {
-            return getKeyGenerated(response.get(response.size() - 1));//toma la ultima linea de la respuesta
+        ArrayList<String> response = CommandLine.execCommand("java -jar " + TOOL_PATH + " encrypt " + KEY_PUBLIC_FILE);
+        if (!response.isEmpty() && existsMessageOnResponse(response, "Llave de sesion para", 1)) {
+            return getKeyGenerated(getLineWithMessage(response, "Llave de sesion para"));//toma la ultima linea de la respuesta
         } else {
             try {
                 //Elimina cualquier rastro del par de archivos que no se procesaron con exito
@@ -65,6 +65,16 @@ public class FimpeCommand {
                 throw new FimpeException("Falla al intentar encriptar");
             }
         }
+    }
+
+    private String getLineWithMessage(ArrayList<String> lines, String prefix){
+        Optional<String> optionalLine = lines.stream()
+                .filter( line -> line.contains(prefix))
+                .findFirst();
+        if(optionalLine.isPresent())
+            return optionalLine.get();
+
+        return "Sin llave";
     }
 
     public void descryptFile() throws FimpeException {
@@ -83,10 +93,8 @@ public class FimpeCommand {
      * @return La clave generada
      */
     private String getKeyGenerated(String line) {
-        String response = null;
         int start = line.lastIndexOf("Llave:") + 6;
-        response = line.substring(start, line.length());
-        return response;
+        return line.substring(start).trim();
     }
 
     /**
