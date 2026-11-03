@@ -139,6 +139,9 @@ public class ErrorReportService {
             if (deviceName.equals(VRT.getName()) || deviceName.equals(TORNIQUETE.getName())) {
                 errorRepository.getStationInfo(errorBusStation);
             }
+            if (deviceName.equals(CAU.getName())) {
+                errorRepository.getCAUStationInfo(errorBusStation);
+            }
         }
 
         for (ErrorTransaction errorTransaction : errorTransactionList) {
@@ -162,6 +165,9 @@ public class ErrorReportService {
                     errorRepository.getStationTransactionInfo(errorTransaction);
                     errorTransaction.setStationTransaction(true);
                 }
+            }
+            if(deviceName.equals(CAU.getName())) {
+                errorRepository.getCAUTransactionInfo(errorTransaction);
             }
         }
     }

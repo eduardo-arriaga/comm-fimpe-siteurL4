@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static com.idear.fimpe.enums.FimpeStatus.*;
@@ -113,6 +114,36 @@ public class UnansweredSQLRepository implements UnansweredRepository {
             }
         } catch (SQLException ex) {
             throw new SQLException("Error al intentar obtener las transacciones pendientes del Torniquete", ex);
+        }
+        return unansweredRecords;
+    }
+
+    @Override
+    public List<UnansweredRecord> getUnansweredRecordsCAU() throws SQLException {
+        String query = "" +
+                "SELECT COUNT(*) as transacciones, fecha_envio_fimpe, folio_corte_fimpe " +
+                "FROM wTransAbono " +
+                "WHERE estado_respuesta_fimpe = ? " +
+                "GROUP BY folio_corte_fimpe, fecha_envio_fimpe;";
+
+        List<UnansweredRecord> unansweredRecords = new ArrayList<>();
+
+        try (Connection connection = SQLServerDatabaseConnection.getConnection()) {
+            try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+                preparedStatement.setInt(1, SENT_AND_PENDIENT.getValue());
+
+                try(ResultSet resultSet = preparedStatement.executeQuery()){
+                    while(resultSet.next()){
+                        Long transactions = resultSet.getLong("transacciones");
+                        LocalDateTime sendDate = resultSet.getTimestamp("fecha_envio_fimpe").toLocalDateTime();
+                        Long cutFoil = resultSet.getLong("folio_corte_fimpe");
+
+                        unansweredRecords.add(new UnansweredRecord("CAU", transactions, sendDate, cutFoil));
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            throw new SQLException("Error al intentar obtener las transacciones pendientes del CAU", ex);
         }
         return unansweredRecords;
     }

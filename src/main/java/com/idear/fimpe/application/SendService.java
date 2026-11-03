@@ -3,6 +3,9 @@ package com.idear.fimpe.application;
 import com.idear.fimpe.cash.application.CashSendService;
 import com.idear.fimpe.cash.infraestructure.CashFilesGeneratorXML;
 import com.idear.fimpe.cash.infraestructure.CashSQLServerRepository;
+import com.idear.fimpe.cau.application.CAUSendService;
+import com.idear.fimpe.cau.infraestructure.CAUFilesGeneratorXML;
+import com.idear.fimpe.cau.infraestructure.CAUSQLServerRepository;
 import com.idear.fimpe.cet.application.CETSendService;
 import com.idear.fimpe.cet.infraestructure.CETFilesGeneratorXML;
 import com.idear.fimpe.cet.infraestructure.CETSQLServerRepository;
@@ -56,6 +59,13 @@ public class SendService {
                 new SQLServerCommonRepository(),
                 new TorniqueteFilesGeneratorXML());
         filesSent += torniqueteSendService.executeSend();
+
+        //Envios CAU
+        CAUSendService cauSendService = new CAUSendService(
+                new CAUSQLServerRepository(),
+                new SQLServerCommonRepository(),
+                new CAUFilesGeneratorXML());
+        filesSent += cauSendService.executeSend();
 
         //Envios LAM
         LAMSendService lamSendService = new LAMSendService(

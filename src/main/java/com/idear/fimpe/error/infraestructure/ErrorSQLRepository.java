@@ -66,7 +66,7 @@ public class ErrorSQLRepository implements ErrorRepository {
                 "t.idTransAbono, " +
                 "t.idDispositivo, " +
                 "d.Serie, " +
-                "'MP-T0' as idCorredor " +
+                "'TL04' as idCorredor " +
                 "FROM wTransAbonoDisp t " +
                 "INNER JOIN cDispositivos d " +
                 "ON t.idDispositivo = d.idDispositivo  " +
@@ -93,6 +93,44 @@ public class ErrorSQLRepository implements ErrorRepository {
             }
         } catch (SQLException ex) {
             logger.error("Error al intentar conseguir informacion del autobus para crear el reporte", ex);
+        }
+    }
+
+    @Override
+    public void getCAUStationInfo(ErrorBusStation errorBusStation) {
+        String query = "" +
+                "SELECT " +
+                "DISTINCT " +
+                "t.idTransAbono, " +
+                "e.idEstacionFimpe, " +
+                "e.idDispositivoFimpe, " +
+                "e.idCorredor " +
+                "FROM wTransAbono t " +
+                "INNER JOIN cEstablecimientos e " +
+                "ON t.idEstablecimiento  = e.idEstablecimiento " +
+                "AND t.CodigoFisico = ?" +
+                "AND t.FolioTarjeta = ?";
+
+        try (Connection connection = SQLServerDatabaseConnection.getConnection()) {
+            try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+                preparedStatement.setString(1, errorBusStation.getCardId());
+                preparedStatement.setLong(2, errorBusStation.getCardFoil());
+
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    if (resultSet.next()) {
+                        Long transactionId = resultSet.getLong("idTransAbono");
+                        Long deviceId = resultSet.getLong("idDispositivoFimpe");
+                        String locationId = resultSet.getString("idEstacionFimpe");
+                        String routeId = resultSet.getString("idCorredor");
+                        errorBusStation.setTransactionId(transactionId);
+                        errorBusStation.setBusStationId(deviceId);
+                        errorBusStation.setLocationIdDescription(locationId);
+                        errorBusStation.setRouteId(routeId);
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            logger.error("Error al intentar conseguir informacion del CAU para crear el reporte", ex);
         }
     }
 
@@ -167,6 +205,44 @@ public class ErrorSQLRepository implements ErrorRepository {
             }
         } catch (SQLException ex) {
             logger.error("Error al intentar conseguir informacion de la transaccion de tarjeta para crear el reporte", ex);
+        }
+    }
+
+    @Override
+    public void getCAUTransactionInfo(ErrorTransaction errorTransaction) {
+        String query = "" +
+                "SELECT " +
+                "idTransAbono, " +
+                "FechaHora ," +
+                "Producto, " +
+                "Clase " +
+                "FROM wTransAbono " +
+                "WHERE CodigoFisico = ? " +
+                "AND FolioTarjeta = ? " +
+                "AND folio_corte_fimpe = ?";
+
+        try (Connection connection = SQLServerDatabaseConnection.getConnection()) {
+            try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+                preparedStatement.setString(1, errorTransaction.getCardId());
+                preparedStatement.setLong(2, errorTransaction.getCardFoil());
+                preparedStatement.setLong(3, errorTransaction.getCutFoil());
+
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    if (resultSet.next()) {
+                        Long transactionId = resultSet.getLong("idTransAbono");
+                        LocalDateTime dateTimeTransaction = resultSet.getTimestamp("FechaHora").toLocalDateTime();
+                        String productId = resultSet.getString("Producto");
+                        Integer cardClass = resultSet.getInt("Clase");
+
+                        errorTransaction.setTransactionId(transactionId);
+                        errorTransaction.setTransactionDate(dateTimeTransaction);
+                        errorTransaction.setProductId(productId);
+                        errorTransaction.setCardClass(cardClass);
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            logger.error("Error al intentar conseguir informacion de la transaccion de tarjeta del CAU para crear el reporte", ex);
         }
     }
 

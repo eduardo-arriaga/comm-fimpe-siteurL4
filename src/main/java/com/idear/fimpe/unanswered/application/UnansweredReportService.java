@@ -20,6 +20,7 @@ public class UnansweredReportService {
     private List<UnansweredRecord> unansweredRecordsCET;
     private List<UnansweredRecord> unansweredRecordsVRT;
     private List<UnansweredRecord> unansweredRecordsTorniquete;
+    private List<UnansweredRecord> unansweredRecordsCAU;
     private List<UnansweredRecord> unansweredRecordsCash;
     private List<UnansweredRecord> unansweredRecordsKilometers;
     private List<UnansweredRecord> unansweredRecordsCounters;
@@ -30,6 +31,7 @@ public class UnansweredReportService {
         unansweredRecordsCET = new ArrayList<>();
         unansweredRecordsVRT = new ArrayList<>();
         unansweredRecordsTorniquete = new ArrayList<>();
+        unansweredRecordsCAU = new ArrayList<>();
         unansweredRecordsCash = new ArrayList<>();
         unansweredRecordsKilometers = new ArrayList<>();
         unansweredRecordsCounters = new ArrayList<>();
@@ -40,12 +42,13 @@ public class UnansweredReportService {
             unansweredRecordsCET = unansweredRepository.getUnansweredRecordsCET();
             unansweredRecordsVRT = unansweredRepository.getUnansweredRecordsVRT();
             unansweredRecordsTorniquete = unansweredRepository.getUnansweredRecordsTorniquete();
+            unansweredRecordsCAU = unansweredRepository.getUnansweredRecordsCAU();
             unansweredRecordsCash = unansweredRepository.getUnansweredRecordsCash();
             unansweredRecordsCounters = unansweredRepository.getUnansweredRecordsCounters();
             unansweredRecordsKilometers = unansweredRepository.getUnansweredRecordsKilometers();
 
             UnansweredReportExcel unansweredReportExcel = new UnansweredReportExcel(
-                    unansweredRecordsCET, unansweredRecordsVRT, unansweredRecordsTorniquete,
+                    unansweredRecordsCET, unansweredRecordsVRT, unansweredRecordsTorniquete, unansweredRecordsCAU,
                     unansweredRecordsCash, unansweredRecordsCounters,
                     unansweredRecordsKilometers, workbook);
 
@@ -63,8 +66,13 @@ public class UnansweredReportService {
     public int getUnansweredRecordsVRT(){
         return unansweredRecordsVRT.size();
     }
+
     public int getUnansweredRecordsTorniquete(){
         return unansweredRecordsTorniquete.size();
+    }
+
+    public int getUnansweredRecordsCAU(){
+        return unansweredRecordsCAU.size();
     }
 
     public int getUnansweredRecordsCash(){

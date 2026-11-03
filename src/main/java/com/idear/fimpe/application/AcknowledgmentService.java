@@ -2,6 +2,8 @@ package com.idear.fimpe.application;
 
 import com.idear.fimpe.cash.application.CashAcknowledgmentService;
 import com.idear.fimpe.cash.infraestructure.CashSQLServerRepository;
+import com.idear.fimpe.cau.application.CAUAcknowlegmentService;
+import com.idear.fimpe.cau.infraestructure.CAUSQLServerRepository;
 import com.idear.fimpe.cet.application.CETAcknowlegmentService;
 import com.idear.fimpe.cet.infraestructure.CETSQLServerRepository;
 import com.idear.fimpe.counters.application.CountersAcknowledgmentService;
@@ -51,6 +53,7 @@ public class AcknowledgmentService {
     private final CETAcknowlegmentService cetAcknowlegmentService;
     private final VRTAcknowledgmentService vrtAcknowledgmentService;
     private final TorniqueteAcknowledgmentService torniqueteAcknowledgmentService;
+    private final CAUAcknowlegmentService cauAcknowlegmentService;
     private final LAMAcknowledgmentService lamAcknowledgmentService;
     private final RemoteRechargeAcknowledgmentService remoteRechargeAcknowledgmentService;
     private final CashAcknowledgmentService cashAcknowledgmentService;
@@ -64,6 +67,7 @@ public class AcknowledgmentService {
         cetAcknowlegmentService = new CETAcknowlegmentService(new CETSQLServerRepository());
         vrtAcknowledgmentService = new VRTAcknowledgmentService(new VRTSQLServerRepository());
         torniqueteAcknowledgmentService = new TorniqueteAcknowledgmentService(new TorniqueteSQLServerRepository());
+        cauAcknowlegmentService = new CAUAcknowlegmentService(new CAUSQLServerRepository());
         lamAcknowledgmentService = new LAMAcknowledgmentService(new LAMSQLServerRespository());
         remoteRechargeAcknowledgmentService = new RemoteRechargeAcknowledgmentService(new RemoteRechargeSQLServerRepository());
         cashAcknowledgmentService = new CashAcknowledgmentService(new CashSQLServerRepository());
@@ -243,14 +247,15 @@ public class AcknowledgmentService {
 
                 if (deviceName.equalsIgnoreCase(CET.getName())) {
                     filesProceced += cetAcknowlegmentService.processSuccessfulFile(fileToProcess, folioCut);
-
                 }
                 if (deviceName.equalsIgnoreCase(VRT.getName())) {
                     filesProceced += vrtAcknowledgmentService.processSuccessfulFile(fileToProcess, folioCut);
-
                 }
                 if (deviceName.equalsIgnoreCase(TORNIQUETE.getName())) {
                     filesProceced += torniqueteAcknowledgmentService.processSuccessfulFile(fileToProcess, folioCut);
+                }
+                if (deviceName.equalsIgnoreCase(CAU.getName())) {
+                    filesProceced += cauAcknowlegmentService.processSuccessfulFile(fileToProcess, folioCut);
                 }
                 logger.info("Procesando el archivo {}, {} de {}", fileToProcessName, filesProceced, files.size());
             } catch (NumberFormatException ex) {
@@ -309,17 +314,18 @@ public class AcknowledgmentService {
 
                 if (deviceName.equalsIgnoreCase(CET.getName())) {
                     filesProceced += cetAcknowlegmentService.processErrorFile(fileToProcess, folioCut);
-
                 }
 
                 if (deviceName.equalsIgnoreCase(VRT.getName())) {
                     filesProceced += vrtAcknowledgmentService.processErrorFile(fileToProcess, folioCut);
-
                 }
 
                 if (deviceName.equalsIgnoreCase(TORNIQUETE.getName())) {
                     filesProceced += torniqueteAcknowledgmentService.processErrorFile(fileToProcess, folioCut);
+                }
 
+                if (deviceName.equalsIgnoreCase(CAU.getName())) {
+                    filesProceced += cauAcknowlegmentService.processErrorFile(fileToProcess, folioCut);
                 }
                 logger.info("Procesando el archivo {}, {} de {}", fileToProcessName, filesProceced, files.size());
             } catch (NumberFormatException ex) {

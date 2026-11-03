@@ -2,6 +2,8 @@ package com.idear.fimpe.application;
 
 import com.idear.fimpe.cash.application.CashReportService;
 import com.idear.fimpe.cash.infraestructure.CashSQLServerRepository;
+import com.idear.fimpe.cau.application.CAUReportService;
+import com.idear.fimpe.cau.infraestructure.CAUSQLServerRepository;
 import com.idear.fimpe.cet.application.CETReportService;
 import com.idear.fimpe.cet.infraestructure.CETSQLServerRepository;
 import com.idear.fimpe.counters.application.CountersReportService;
@@ -50,6 +52,10 @@ public class ReportService {
             TorniqueteReportService torniqueteReportService = new TorniqueteReportService(new TorniqueteSQLServerRepository(), workbook);
             torniqueteReportService.createReport();
 
+            logger.info("Generando reporte para CAU");
+            CAUReportService cauReportService = new CAUReportService(new CAUSQLServerRepository(), workbook);
+            cauReportService.createReport();
+
             logger.info("Generando reporte de Pendientes");
             UnansweredReportService unansweredReportService = new UnansweredReportService(new UnansweredSQLRepository(), workbook);
             unansweredReportService.createReport();
@@ -75,6 +81,7 @@ public class ReportService {
             GeneralExcelReport generalExcelReport = new GeneralExcelReport(workbook);
             generalExcelReport.setVrtReportService(vrtReportService);
             generalExcelReport.setTorniqueteReportService(torniqueteReportService);
+            generalExcelReport.setCAUReportService(cauReportService);
             generalExcelReport.setUnansweredReportService(unansweredReportService);
             generalExcelReport.createReport();
 
