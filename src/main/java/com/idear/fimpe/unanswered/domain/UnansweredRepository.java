@@ -8,6 +8,7 @@ public interface UnansweredRepository {
     List<UnansweredRecord> getUnansweredRecordsCET() throws SQLException;
     List<UnansweredRecord> getUnansweredRecordsVRT() throws SQLException;
     List<UnansweredRecord> getUnansweredRecordsTorniquete() throws SQLException;
+    List<UnansweredRecord> getUnansweredRecordsCAU() throws SQLException;
     List<UnansweredRecord> getUnansweredRecordsCash() throws SQLException;
     List<UnansweredRecord> getUnansweredRecordsCounters() throws SQLException;
     List<UnansweredRecord> getUnansweredRecordsKilometers() throws SQLException;

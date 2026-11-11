@@ -16,6 +16,7 @@ public class UnansweredReportExcel {
     private List<UnansweredRecord> unansweredRecordsCET;
     private List<UnansweredRecord> unansweredRecordsVRT;
     private List<UnansweredRecord> unansweredRecordsTorniquete;
+    private List<UnansweredRecord> unansweredRecordsCAU;
     private List<UnansweredRecord> unansweredRecordsCash;
     private List<UnansweredRecord> unansweredRecordsCounters;
     private List<UnansweredRecord> unansweredRecordsKilometers;
@@ -28,6 +29,7 @@ public class UnansweredReportExcel {
     public UnansweredReportExcel(List<UnansweredRecord> unansweredRecordsCET,
                                  List<UnansweredRecord> unansweredRecordsVRT,
                                  List<UnansweredRecord> unansweredRecordsTorniquete,
+                                 List<UnansweredRecord> unansweredRecordsCAU,
                                  List<UnansweredRecord> unansweredRecordsCash,
                                  List<UnansweredRecord> unansweredRecordsCounters,
                                  List<UnansweredRecord> unansweredRecordsKilometers,
@@ -36,6 +38,7 @@ public class UnansweredReportExcel {
        this.unansweredRecordsCET = unansweredRecordsCET;
        this.unansweredRecordsVRT = unansweredRecordsVRT;
        this.unansweredRecordsTorniquete = unansweredRecordsTorniquete;
+       this.unansweredRecordsCAU = unansweredRecordsCAU;
        this.unansweredRecordsCash = unansweredRecordsCash;
        this.unansweredRecordsCounters = unansweredRecordsCounters;
        this.unansweredRecordsKilometers = unansweredRecordsKilometers;
@@ -71,6 +74,7 @@ public class UnansweredReportExcel {
         createRecordFromUnansweredList(unansweredRecordsCET, row, cell);
         createRecordFromUnansweredList(unansweredRecordsVRT, row, cell);
         createRecordFromUnansweredList(unansweredRecordsTorniquete, row, cell);
+        createRecordFromUnansweredList(unansweredRecordsCAU, row, cell);
         createRecordFromUnansweredList(unansweredRecordsCash, row, cell);
         createRecordFromUnansweredList(unansweredRecordsCounters, row, cell);
         createRecordFromUnansweredList(unansweredRecordsKilometers, row, cell);

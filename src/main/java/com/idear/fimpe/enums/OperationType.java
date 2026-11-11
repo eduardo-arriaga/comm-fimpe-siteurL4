@@ -3,6 +3,7 @@ package com.idear.fimpe.enums;
 public enum OperationType {
 
     DEBIT_OK_BPD_CET(2),
+    RECHARGE_OK_CAU(2),
     DEBIT_OK_CET(3),
     RECHARGE_OK_CET(136),
     SELL_OK_VRT(66),

@@ -2,6 +2,7 @@ package com.idear.fimpe.enums;
 
 public enum Device {
     CET("CET"),
+    CAU("CAU"),
     TORNIQUETE("TORNIQUETE"),
     VRT("VRT");
 

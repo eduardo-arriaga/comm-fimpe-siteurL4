@@ -1,5 +1,6 @@
 package com.idear.fimpe.excel;
 
+import com.idear.fimpe.cau.application.CAUReportService;
 import com.idear.fimpe.helpers.dates.DateHelper;
 import com.idear.fimpe.torniquete.application.TorniqueteReportService;
 import com.idear.fimpe.unanswered.application.UnansweredReportService;
@@ -15,6 +16,7 @@ public class GeneralExcelReport {
     private Sheet sheet;
     private VRTReportService vrtReportService;
     private TorniqueteReportService torniqueteReportService;
+    private CAUReportService cauReportService;
     private UnansweredReportService unansweredReportService;
     private String REPORT_NAME = "Reporte General";
 
@@ -59,6 +61,7 @@ public class GeneralExcelReport {
 
         createVRTRecord();
         createTorniqueteRecord();
+        createCAURecord();
     }
 
 
@@ -100,6 +103,25 @@ public class GeneralExcelReport {
         cell.setCellStyle(excelManager.getContentStyle());
     }
 
+    private void createCAURecord() {
+        Row row = sheet.createRow(excelManager.getIndexRow());
+        Cell cell = row.createCell(0);
+        cell.setCellValue("CAU");
+        cell.setCellStyle(excelManager.getHeaderStyle());
+
+        cell = row.createCell(1);
+        cell.setCellValue(cauReportService.getRecordsOk()); //exitosos recargas y debitos
+        cell.setCellStyle(excelManager.getContentStyle());
+
+        cell = row.createCell(2);
+        cell.setCellValue(cauReportService.getRecordsError());//errores recargas y debitos
+        cell.setCellStyle(excelManager.getContentStyle());
+
+        cell = row.createCell(3);
+        cell.setCellValue(unansweredReportService.getUnansweredRecordsCAU());//archivos pendientes
+        cell.setCellStyle(excelManager.getContentStyle());
+    }
+
     private void createResumesTable() {
         Row row = sheet.createRow(excelManager.getIndexRow());//Genera una fila extra en blanco
         row = sheet.createRow(excelManager.getIndexRow());
@@ -122,6 +144,10 @@ public class GeneralExcelReport {
 
     public void setTorniqueteReportService(TorniqueteReportService torniqueteReportService) {
         this.torniqueteReportService = torniqueteReportService;
+    }
+
+    public void setCAUReportService(CAUReportService cauReportService) {
+        this.cauReportService = cauReportService;
     }
 
     public void setUnansweredReportService(UnansweredReportService unansweredReportService) {
