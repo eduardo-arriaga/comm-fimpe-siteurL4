@@ -125,7 +125,7 @@ public class CAUSQLServerRepository implements CAURepository {
                         String samId = resultSet.getString("idSAM");
                         String samTransactionCounter = resultSet.getString("contSAM");
                         Long cardTransactionCounter = resultSet.getLong("FolioTarjeta");
-                        Integer debitType = 0;
+                        Integer debitType = 1;
                         FimpeStatus fimpeStatus = FimpeStatus.getFimpeStatus(resultSet.getInt("estado_respuesta_fimpe"));
 
                         CAUTransaction transaction = new CAUTransaction(transactionId, transactionDate, serialCard,
