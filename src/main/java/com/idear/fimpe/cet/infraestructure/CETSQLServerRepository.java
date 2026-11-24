@@ -252,7 +252,7 @@ public class CETSQLServerRepository implements CETRepository {
                         String samId = resultSet.getString("idSAM");
                         String samTransactionCounter = resultSet.getString("ConsecutivoSAM");
                         Long cardTransactionCounter = resultSet.getLong("FolioTarjeta");
-                        Integer debitType = resultSet.getInt("TipoDebito");
+                        Integer debitType = 1;
                         FimpeStatus fimpeStatus = FimpeStatus.getFimpeStatus(resultSet.getInt("estado_respuesta_fimpe"));
 
                         CETTransaction transaction = new CETTransaction(transactionId, transactionDate, serialCard,
