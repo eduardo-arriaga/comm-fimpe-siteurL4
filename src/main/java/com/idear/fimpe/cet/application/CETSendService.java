@@ -74,7 +74,7 @@ public class CETSendService {
                 logger.info("Obteniendo transacciones del autobus {}", cetNumberControl.getBusId());
 
                 List<CETTransaction> cetTransactions =
-                        cetRepository.getRechargeTransactions(
+                        cetRepository.getDebitTransactions(
                                 cetNumberControl, dateStartLimitToSearch, dateFinalLimitToSearch);
 
                 if (!cetTransactions.isEmpty()) {
