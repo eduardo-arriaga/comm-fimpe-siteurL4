@@ -29,6 +29,11 @@ public class PropertiesHelper {
     public static LocalDateTime START_SEND_DATE;
     public static LocalDateTime END_SEND_DATE;
     public static String FIMPE_DOMAIN;
+    public static String MAIL_USER;
+    public static String MAIL_PASSWORD;
+    public static String MAIL_ADDRESSES_PATH;
+    public static String MAIL_SERVER_DOMAIN;
+    public static String MAIL_PORT;
 
     public static void loadProperties(String configPathFile) throws IOException {
         Properties properties = new Properties();
@@ -67,6 +72,11 @@ public class PropertiesHelper {
             }
         }
         FIMPE_DOMAIN = properties.getProperty(PropertiesApp.FIMPE_DOMAIN.name(), "camprod.fimpe.org").trim();
+        MAIL_USER = properties.getProperty(PropertiesApp.MAIL_USER.name(), "fimpetweet@bea.com.mx").trim();
+        MAIL_PASSWORD = decrypter.decryptString(properties.getProperty(PropertiesApp.MAIL_PASSWORD.name(), "fimpetweet@bea.com.mx").trim());
+        MAIL_ADDRESSES_PATH = properties.getProperty(PropertiesApp.MAIL_ADDRESSES_PATH.name(), "addresses.txt").trim();
+        MAIL_SERVER_DOMAIN = properties.getProperty(PropertiesApp.MAIL_SERVER_DOMAIN.name(), "mail.bea.com.mx").trim();
+        MAIL_PORT = properties.getProperty(PropertiesApp.MAIL_PORT.name(), "26").trim();
     }
 
     //Nombre de las propiedades en el archivo
@@ -86,6 +96,11 @@ public class PropertiesHelper {
         MAKE_SEND_BASED_ON_PERIOD_OF_DATES,
         START_SEND_DATE,
         END_SEND_DATE,
-        FIMPE_DOMAIN
+        FIMPE_DOMAIN,
+        MAIL_USER,
+        MAIL_PASSWORD,
+        MAIL_ADDRESSES_PATH,
+        MAIL_SERVER_DOMAIN,
+        MAIL_PORT
     }
 }
