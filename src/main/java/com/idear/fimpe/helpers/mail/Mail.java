@@ -1,5 +1,6 @@
 package com.idear.fimpe.helpers.mail;
 
+import com.idear.fimpe.properties.PropertiesHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,12 +18,6 @@ import java.util.Properties;
 
 public class Mail {
 
-    public final String MAIL_USER = "fimpetweet@bea.com.mx";
-    public final String MAIL_PASSWORD = "A01DoidiwBIN";
-    public final String MAIL_ADDRESSES_PATH = "addresses.txt";
-    public final String MAIL_SERVER_DOMAIN = "mail.bea.com.mx";
-    public final String MAIL_PORT = "26";
-
     private Logger logger = LoggerFactory.getLogger(Mail.class);
 
     /**
@@ -35,14 +30,14 @@ public class Mail {
         //Inicializa las propiedades del servidor del que se enviaran los datos
         Properties properties = new Properties();
         properties.put("mail.smtp.auth", "true");
-        properties.put("mail.smtp.host", MAIL_SERVER_DOMAIN);
-        properties.put("mail.smtp.port", MAIL_PORT);
+        properties.put("mail.smtp.host", PropertiesHelper.MAIL_SERVER_DOMAIN);
+        properties.put("mail.smtp.port", PropertiesHelper.MAIL_PORT);
 
         //Prepara una sesion con un usuario y constraseña validos
         Session session = Session.getInstance(properties,
                 new javax.mail.Authenticator() {
                     protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(MAIL_USER, MAIL_PASSWORD);
+                        return new PasswordAuthentication(PropertiesHelper.MAIL_USER, PropertiesHelper.MAIL_PASSWORD);
                     }
                 });
 
@@ -50,15 +45,15 @@ public class Mail {
             //Prepara el mensaje con la sesion, remitente, destinatario,
             //asunto y cuerpo del mensaje
             Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(MAIL_USER));
+            message.setFrom(new InternetAddress(PropertiesHelper.MAIL_USER));
             //Agrega a los multiples destinos
-            message.setRecipients(Message.RecipientType.TO, getAddresses(MAIL_ADDRESSES_PATH));
+            message.setRecipients(Message.RecipientType.TO, getAddresses(PropertiesHelper.MAIL_ADDRESSES_PATH));
             message.setSubject(subject);
             message.setText(body);
 
             //Envia el mensaje
             Transport.send(message);
-           logger.info("Correo enviado " + subject);
+            logger.info("Correo enviado " + subject);
         } catch (MessagingException ex) {
             logger.info("Error al intentar enviar el correo con el mensaje " + subject, ex);
         }
@@ -75,14 +70,14 @@ public class Mail {
         //Inicializa las propiedades del servidor del que se enviaran los datos
         Properties properties = new Properties();
         properties.put("mail.smtp.auth", "true");
-        properties.put("mail.smtp.host", MAIL_SERVER_DOMAIN);
-        properties.put("mail.smtp.port", MAIL_PORT);
+        properties.put("mail.smtp.host", PropertiesHelper.MAIL_SERVER_DOMAIN);
+        properties.put("mail.smtp.port", PropertiesHelper.MAIL_PORT);
 
         //Prepara una sesion con un usuario y constraseña validos
         Session session = Session.getInstance(properties,
                 new javax.mail.Authenticator() {
                     protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(MAIL_USER, MAIL_PASSWORD);
+                        return new PasswordAuthentication(PropertiesHelper.MAIL_USER, PropertiesHelper.MAIL_PASSWORD);
                     }
                 });
 
@@ -90,9 +85,9 @@ public class Mail {
             //Prepara el mensaje con la sesion, remitente, destinatario,
             //asunto y cuerpo del mensaje
             Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(MAIL_USER, true));
+            message.setFrom(new InternetAddress(PropertiesHelper.MAIL_USER, true));
             //Agrega a los multiples destinos
-            message.setRecipients(Message.RecipientType.TO, getAddresses(MAIL_ADDRESSES_PATH));
+            message.setRecipients(Message.RecipientType.TO, getAddresses(PropertiesHelper.MAIL_ADDRESSES_PATH));
             message.setSubject(subject);
             //Adjunta el archivo
             Multipart multipart = atachFile(filePath, fileName);
